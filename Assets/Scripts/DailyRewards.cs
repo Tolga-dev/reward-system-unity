@@ -18,7 +18,6 @@ public class DailyRewards : MonoBehaviour
 	[Header("Rewards Database")] 
 	[SerializeField] public GameDatabase gameData;
 
-
 	public void Start()
 	{
 		Initialize();

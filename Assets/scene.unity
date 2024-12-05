@@ -1189,6 +1189,67 @@ Transform:
   - {fileID: 1716695596}
   m_Father: {fileID: 1756283689}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &947144076
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 947144078}
+  - component: {fileID: 947144077}
+  m_Layer: 0
+  m_Name: RewardManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &947144077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 947144076}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7282487f1bd38e14dbdc2d908fd046b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rewardTimerController:
+    isRewardReady: 0
+    nextRewardIndex: 0
+  mainMenuUI:
+    gameDatabase: {fileID: 11400000, guid: 840f44a1a9ab3b646b5817b130037d5e, type: 2}
+    metalsText: {fileID: 84195198}
+    coinsText: {fileID: 1201735288}
+  rewardUI:
+    rewardsCanvas: {fileID: 1671605589}
+    openButton: {fileID: 487216996}
+    closeButton: {fileID: 1895032057}
+    rewardImage: {fileID: 1233520099}
+    rewardAmountText: {fileID: 641810186}
+    claimButton: {fileID: 984249059}
+    rewardsNotification: {fileID: 1393508882}
+    noMoreRewardsPanel: {fileID: 2086654900}
+  gameData: {fileID: 11400000, guid: 840f44a1a9ab3b646b5817b130037d5e, type: 2}
+--- !u!4 &947144078
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 947144076}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -6.642151, y: 4.688189, z: 90.07243}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &984249055
 GameObject:
   m_ObjectHideFlags: 0
@@ -2349,7 +2410,6 @@ GameObject:
   - component: {fileID: 1756283689}
   - component: {fileID: 1756283688}
   - component: {fileID: 1756283687}
-  - component: {fileID: 1756283690}
   m_Layer: 0
   m_Name: UI
   m_TagString: Untagged
@@ -2409,37 +2469,6 @@ Transform:
   - {fileID: 686330622}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1756283690
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1756283686}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7282487f1bd38e14dbdc2d908fd046b3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  rewardTimerController:
-    nextRewardDelay: 0
-    checkForRewardDelay: 5
-    isRewardReady: 0
-    nextRewardIndex: 0
-  mainMenuUI:
-    gameDatabase: {fileID: 11400000, guid: 840f44a1a9ab3b646b5817b130037d5e, type: 2}
-    metalsText: {fileID: 84195198}
-    coinsText: {fileID: 1201735288}
-  rewardUI:
-    rewardsCanvas: {fileID: 1671605589}
-    openButton: {fileID: 487216996}
-    closeButton: {fileID: 1895032057}
-    rewardImage: {fileID: 1233520099}
-    rewardAmountText: {fileID: 641810186}
-    claimButton: {fileID: 984249059}
-    rewardsNotification: {fileID: 1393508882}
-    noMoreRewardsPanel: {fileID: 2086654900}
-  gameDB: {fileID: 11400000, guid: 840f44a1a9ab3b646b5817b130037d5e, type: 2}
 --- !u!1 &1776655664
 GameObject:
   m_ObjectHideFlags: 0
@@ -2970,3 +2999,4 @@ SceneRoots:
   m_Roots:
   - {fileID: 1776655669}
   - {fileID: 1756283689}
+  - {fileID: 947144078}

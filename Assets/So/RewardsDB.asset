@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9199c40647c5c4346bd3cd34ccaf389b, type: 3}
   m_Name: RewardsDB
   m_EditorClassIdentifier: 
-  nextRewardDelay: 0
+  nextRewardDelay: 1
   checkForRewardDelay: 1
   currencies:
   - currencyType: 0
-    amount: 28
+    amount: 34
     currencyName: Metal
     icon: {fileID: 21300000, guid: a44c29cc077709e4ca5fa297c8b228bb, type: 3}
     fx: {fileID: 1260789155876928, guid: 8d669beb3609811419654e7d89da4c55, type: 3}

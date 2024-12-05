@@ -8,7 +8,7 @@ namespace So
 	[CreateAssetMenu ( fileName = "CurrencyDb", menuName = "Daily Currency System/Currencys Database" )]
 	public class GameDatabase : ScriptableObject {
 		
-		[SerializeField] public double nextRewardDelay = 23f;
+		[SerializeField] public double nextRewardDelay = 23f; // u can make it 1 to check whats going on
 		[SerializeField] public float checkForRewardDelay = 5f;
 		
 		public Currency[] currencies;
