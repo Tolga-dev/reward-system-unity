@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9199c40647c5c4346bd3cd34ccaf389b, type: 3}
+  m_Name: RewardsDB
+  m_EditorClassIdentifier: 
+  currencies:
+  - currencyType: 0
+    amount: 0
+    currencyName: Metal
+    icon: {fileID: 21300000, guid: a44c29cc077709e4ca5fa297c8b228bb, type: 3}
+    fx: {fileID: 1260789155876928, guid: 8d669beb3609811419654e7d89da4c55, type: 3}
+  - currencyType: 1
+    amount: 0
+    currencyName: Coin
+    icon: {fileID: 21300000, guid: 01ba8318450f014478c9b504f3f43da0, type: 3}
+    fx: {fileID: 1622924140634042, guid: f48faa1725631d64987ae8060137c620, type: 3}
+  rewards:
+  - currencyType: 0
+    rewardAmount: 2
+  - currencyType: 0
+    rewardAmount: 4
+  - currencyType: 1
+    rewardAmount: 2
