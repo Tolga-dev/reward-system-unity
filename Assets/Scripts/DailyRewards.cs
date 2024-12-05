@@ -4,6 +4,7 @@ using System.Globalization;
 using Controller;
 using So;
 using UI;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -17,13 +18,14 @@ public class DailyRewards : MonoBehaviour
 	[Header("Rewards Database")] 
 	[SerializeField] public GameDatabase gameData;
 
+
 	public void Start()
 	{
 		Initialize();
 		rewardTimerController.Starter(this);
 	}
 
-	public void Initialize()
+	private void Initialize()
 	{
 	
 		mainMenuUI.UpdateMetalsTextUI();
@@ -33,36 +35,38 @@ public class DailyRewards : MonoBehaviour
 
 		SetSaves();
 	}
-	
-	public void OnClaimButtonClick()
+
+	private void OnClaimButtonClick()
 	{
 		var reward = gameData.rewards[rewardTimerController.nextRewardIndex];
 		var currency = gameData[reward.currencyType];
-		var fx = Instantiate(currency.fx);
-		var particle = fx.GetComponent<ParticleSystem>();
-		
+		PlayRewardEffect(currency);
 		
 		currency.amount += reward.rewardAmount;
-		particle.Play();
-		Destroy(fx, particle.duration);
 
 		mainMenuUI.UpdateMainMenu();
 
 		rewardTimerController.nextRewardIndex++;
-		if (rewardTimerController.nextRewardIndex >= gameData.CurrencyCount)
+		if (rewardTimerController.nextRewardIndex > gameData.CurrencyCount)
 			rewardTimerController.nextRewardIndex = 0;
 
-		PlayerPrefs.SetInt("Next_Reward_Index", rewardTimerController.nextRewardIndex);
-		PlayerPrefs.SetString("Reward_Claim_Datetime", DateTime.Now.ToString(CultureInfo.InvariantCulture));
+		PlayerPrefs.SetInt(gameData.nextRewardIndex, rewardTimerController.nextRewardIndex);
+		PlayerPrefs.SetString(gameData.claimDateTime, DateTime.Now.ToString(CultureInfo.InvariantCulture));
 
 		rewardTimerController.DeActivateReward();
 	}
-
+	private void PlayRewardEffect(Currency currency)
+	{
+		var fx = Instantiate(currency.fx);
+		var particle = fx.GetComponent<ParticleSystem>();
+		particle.Play();
+		Destroy(fx, particle.duration); // Clean up the effect after playing
+	}
 	private void SetSaves()
 	{
-		rewardTimerController.nextRewardIndex = PlayerPrefs.GetInt("Next_Reward_Index", 0);
-		if (string.IsNullOrEmpty(PlayerPrefs.GetString("Reward_Claim_Datetime")))
-			PlayerPrefs.SetString("Reward_Claim_Datetime", DateTime.Now.ToString(CultureInfo.InvariantCulture));
+		rewardTimerController.nextRewardIndex = PlayerPrefs.GetInt(gameData.nextRewardIndex, 0);
+		if (string.IsNullOrEmpty(PlayerPrefs.GetString(gameData.claimDateTime)))
+			PlayerPrefs.SetString(gameData.claimDateTime, DateTime.Now.ToString(CultureInfo.InvariantCulture));
 
 	}
 

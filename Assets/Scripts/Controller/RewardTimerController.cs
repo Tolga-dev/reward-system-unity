@@ -11,7 +11,6 @@ namespace Controller
     {
         private DailyRewards _dailyRewards;
 
-
         public bool isRewardReady = false;
         public int nextRewardIndex;
 
@@ -26,23 +25,25 @@ namespace Controller
         public IEnumerator CheckForRewards ( ) {
             while ( true ) {
                 if ( !isRewardReady ) {
-                    DateTime currentDatetime = DateTime.Now;
-                    DateTime rewardClaimDatetime = DateTime.Parse ( PlayerPrefs.GetString ( "Reward_Claim_Datetime", currentDatetime.ToString (CultureInfo.InvariantCulture) ) );
-
-                    double elapsedHours = (currentDatetime - rewardClaimDatetime).TotalHours;
-
-                    if ( elapsedHours >= _dailyRewards.gameData.nextRewardDelay )
+                    if (CanActiveReward())
                         ActivateReward ( );
                     else
                         DeActivateReward();
                 }
-
                 yield return new WaitForSeconds ( _dailyRewards.gameData.checkForRewardDelay );
             }
         }
-        
 
-        
+        private bool CanActiveReward()
+        {
+            DateTime currentDatetime = DateTime.Now;
+            DateTime rewardClaimDatetime = DateTime.Parse ( PlayerPrefs.GetString ( _dailyRewards.gameData.claimDateTime, currentDatetime.ToString (CultureInfo.InvariantCulture) ) );
+
+            double elapsedHours = (currentDatetime - rewardClaimDatetime).TotalHours;
+
+            return elapsedHours >= _dailyRewards.gameData.nextRewardDelay;
+        }
+
         public void ActivateReward ( ) {
             isRewardReady = true;
 
@@ -53,10 +54,9 @@ namespace Controller
             var reward = _dailyRewards.gameData.rewards[nextRewardIndex];
 
             rewardUI.rewardImage.sprite = _dailyRewards.gameData[reward.currencyType].icon;
-            rewardUI.rewardAmountText.text = string.Format ( "+{0}", reward.rewardAmount );
+            rewardUI.rewardAmountText.text = $"+{reward.rewardAmount}";
 
         }
-
         public void DeActivateReward ( ) {
             isRewardReady = false;
             var rewardUI = _dailyRewards.rewardUI;

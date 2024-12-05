@@ -14,6 +14,10 @@ namespace So
 		public Currency[] currencies;
 		public Reward[] rewards;
 
+		public string claimDateTime = "Reward_Claim_Datetime";
+		public string nextRewardIndex = "Next_Reward_Index";
+
+
 		public int CurrencyCount => currencies.Length;
 	
 		public Currency this[CurrencyType currencyType]
@@ -22,23 +26,7 @@ namespace So
 			{
 				return currencies.FirstOrDefault(reward => reward.currencyType == currencyType);
 			}
-			
 		}
-
-
-		private void LoadData()
-		{
-			foreach (var currency in currencies)
-			{
-				currency.amount = PlayerPrefs.GetInt(currency.currencyName, 0);
-			}
-		}
-		private void SaveData(Currency key, int value)
-		{
-			PlayerPrefs.SetInt(key.currencyName, value);
-			PlayerPrefs.Save(); // Ensure changes are saved to disk
-		}
-	
 
 	}
 
